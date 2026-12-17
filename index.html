@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phoenix Bath &amp; Body — Fizz Flight</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="src/config.js" defer></script>
+  <script src="src/audio.js" defer></script>
+  <script src="src/renderer.js" defer></script>
+  <script src="src/game.js" defer></script>
+  <script src="src/main.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hud-header" aria-label="Game status and brand header">
+      <div class="brand-lockup">
+        <svg class="brand-emblem" viewBox="0 0 44 44" aria-hidden="true">
+          <defs>
+            <linearGradient id="emblemGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFB703" />
+              <stop offset="55%" stop-color="#E86A4A" />
+              <stop offset="100%" stop-color="#C9456E" />
+            </linearGradient>
+          </defs>
+          <circle cx="22" cy="22" r="20" fill="#FFF8F0" stroke="url(#emblemGrad)" stroke-width="2.5" />
+          <path d="M12 27c3-9 10-14 19-14-3 5-5 8-9 10 4 0 7 1 10 3-6 4-13 5-20 1z" fill="url(#emblemGrad)" />
+          <circle cx="15" cy="14" r="3" fill="#9BF6FF" opacity="0.9" />
+          <circle cx="29" cy="31" r="2.3" fill="#FBCFE8" />
+          <circle cx="33" cy="12" r="1.8" fill="#FFD166" />
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">Phoenix Bath &amp; Body</span>
+          <span class="brand-sub">Fizz Flight</span>
+        </div>
+      </div>
+
+      <div class="hud-stats">
+        <div class="hud-pill">
+          <span class="hud-label">Score</span>
+          <strong id="hud-score" class="hud-value">0</strong>
+        </div>
+        <div class="hud-pill">
+          <span class="hud-label">Best</span>
+          <strong id="hud-best" class="hud-value">0</strong>
+        </div>
+        <div id="hud-streak-pill" class="hud-pill hud-pill--streak" hidden>
+          <span class="hud-label">Streak</span>
+          <strong id="hud-streak" class="hud-value">×1</strong>
+        </div>
+        <div class="hud-pill">
+          <span class="hud-label">Wave <span id="hud-wave">1</span></span>
+          <strong id="hud-wave-progress" class="hud-value">0/8</strong>
+        </div>
+        <div class="hud-feathers" id="hud-feathers" aria-label="Phoenix Feathers remaining"></div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="btn-pause" class="icon-btn" type="button" title="Pause (P)" aria-label="Pause game" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="6" y="5" width="4" height="14" rx="1.5" fill="currentColor" />
+            <rect x="14" y="5" width="4" height="14" rx="1.5" fill="currentColor" />
+          </svg>
+        </button>
+        <button id="btn-mute" class="icon-btn" type="button" title="Toggle Sound (M)" aria-label="Toggle sound">
+          <svg id="icon-sound-on" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11 5L6 9H3v6h3l5 4V5z" fill="currentColor" />
+            <path d="M15.5 8.5a5 5 0 010 7M18.2 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <svg id="icon-sound-off" viewBox="0 0 24 24" aria-hidden="true" hidden>
+            <path d="M11 5L6 9H3v6h3l5 4V5z" fill="currentColor" />
+            <path d="M16 9l5 6m0-6l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="stage-area">
+      <div class="canvas-frame">
+        <canvas id="game-canvas" width="960" height="600"></canvas>
+
+        <!-- Title Overlay -->
+        <section id="overlay-title" class="overlay-card" aria-label="Title screen">
+          <div class="overlay-panel">
+            <p class="eyebrow">Phoenix Bath &amp; Body Presents</p>
+            <h1 class="game-title">FIZZ FLIGHT</h1>
+            <p class="tagline">
+              Guide <strong>Ember</strong> the phoenix across the spa sky and drop handcrafted bath bombs into gliding clawfoot tubs!
+            </p>
+
+            <div class="scent-legend" aria-label="Artisanal bath bomb scents">
+              <span class="scent-chip" style="--chip-bg: #EDE7FF; --chip-dot: #9B7EDE;">Lavender Dream</span>
+              <span class="scent-chip" style="--chip-bg: #FFF7D6; --chip-dot: #F59E0B;">Citrus Ember</span>
+              <span class="scent-chip" style="--chip-bg: #FFE4F0; --chip-dot: #EC6B9E;">Rose Petal</span>
+              <span class="scent-chip" style="--chip-bg: #DCFBF2; --chip-dot: #3FA88F;">Eucalyptus Mint</span>
+            </div>
+
+            <div class="controls-summary">
+              <span><strong>Fly:</strong> Mouse / Touch or WASD / Arrows</span>
+              <span><strong>Drop:</strong> Click or Space</span>
+              <span><strong>Swap Bomb:</strong> Right-Click or E / Shift</span>
+            </div>
+
+            <div class="title-footer">
+              <div class="best-badge">Best Score: <strong id="title-best">0</strong></div>
+              <button id="btn-start" class="primary-btn" type="button">Start Soaring</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Pause Overlay -->
+        <section id="overlay-pause" class="overlay-card" aria-label="Pause menu" hidden>
+          <div class="overlay-panel overlay-panel--compact">
+            <p class="eyebrow">Spa Intermission</p>
+            <h2 class="overlay-heading">Game Paused</h2>
+            <div class="controls-summary controls-summary--stacked">
+              <span><strong>Move:</strong> Mouse / Touch / WASD / Arrows</span>
+              <span><strong>Drop Bomb:</strong> Left-Click / Space</span>
+              <span><strong>Swap Next:</strong> Right-Click / E / Shift</span>
+              <span><strong>Mute / Pause:</strong> M / P or Esc</span>
+            </div>
+            <div class="overlay-actions">
+              <button id="btn-resume" class="primary-btn" type="button">Resume Flight</button>
+              <button id="btn-pause-restart" class="secondary-btn" type="button">Restart</button>
+              <button id="btn-pause-mute" class="secondary-btn" type="button">Sound: On</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Game Over Overlay -->
+        <section id="overlay-gameover" class="overlay-card" aria-label="Bathhouse Ledger" hidden>
+          <div class="overlay-panel">
+            <p class="eyebrow">Bathhouse Ledger</p>
+            <h2 class="overlay-heading">Evening Shift Complete</h2>
+
+            <div class="rank-banner">
+              <span id="gameover-rank" class="rank-title">Bubble Apprentice</span>
+              <span id="gameover-rank-note" class="rank-note"></span>
+            </div>
+
+            <div class="final-score-row">
+              <div>
+                <span class="hud-label">Final Score</span>
+                <strong id="gameover-score" class="final-score">0</strong>
+              </div>
+              <span id="gameover-new-best" class="new-best-ribbon" hidden>New Best!</span>
+            </div>
+
+            <div class="ledger-grid">
+              <div class="ledger-stat">
+                <span>Tubs Pampered</span>
+                <strong id="stat-tubs">0</strong>
+              </div>
+              <div class="ledger-stat">
+                <span>Best Streak</span>
+                <strong id="stat-streak">0</strong>
+              </div>
+              <div class="ledger-stat">
+                <span>Artisan Soaps</span>
+                <strong id="stat-soaps">0</strong>
+              </div>
+              <div class="ledger-stat">
+                <span>Ring Shots</span>
+                <strong id="stat-rings">0</strong>
+              </div>
+              <div class="ledger-stat">
+                <span>Wave Reached</span>
+                <strong id="stat-wave">1</strong>
+              </div>
+            </div>
+
+            <p class="brand-footnote">Handcrafted with bubbles &amp; flame for Phoenix Bath &amp; Body</p>
+            <button id="btn-restart" class="primary-btn" type="button">Fly Again</button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="flight-tray" aria-label="Bath bomb flight tray">
+      <div class="bomb-slot">
+        <span id="swatch-current" class="bomb-swatch"></span>
+        <div class="bomb-meta">
+          <span class="tray-label">Current Bomb</span>
+          <strong id="name-current" class="tray-value">Lavender Dream</strong>
+        </div>
+      </div>
+
+      <button id="btn-swap" class="tray-btn" type="button" title="Swap Bomb (E or Right-Click)">
+        Swap <span class="kbd-hint">E</span>
+      </button>
+
+      <div class="bomb-slot bomb-slot--next">
+        <span id="swatch-next" class="bomb-swatch bomb-swatch--small"></span>
+        <div class="bomb-meta">
+          <span class="tray-label">Next Up</span>
+          <strong id="name-next" class="tray-value">Citrus Ember</strong>
+        </div>
+      </div>
+
+      <div class="golden-meter" title="Match tubs, catch soaps, and hit bubble rings to charge Golden Phoenix Fizz">
+        <div class="golden-meter-head">
+          <span class="tray-label">Golden Phoenix Fizz</span>
+          <strong id="golden-pct" class="tray-value">0%</strong>
+        </div>
+        <div class="golden-track">
+          <div id="golden-fill" class="golden-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <button id="btn-drop" class="tray-btn tray-btn--drop" type="button" title="Drop Bath Bomb (Space or Click)">
+        Drop <span class="kbd-hint">Space</span>
+      </button>
+    </footer>
+  </div>
+</body>
+</html>
