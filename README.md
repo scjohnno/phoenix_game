@@ -1,6 +1,6 @@
 # Phoenix Bath & Body — Fizz Flight
 
-A single-player browser arcade game starring **Ember** the phoenix, handcrafted for **Phoenix Bath & Body**. Soar above the apothecary spa courtyard and drop artisanal bath bombs into gliding clawfoot tubs!
+A single-player browser arcade game starring **Ember** the phoenix, built using Gemini for **Phoenix Bath & Body**. Soar above the apothecary spa courtyard and drop artisanal bath bombs into gliding clawfoot tubs!
 
 ## How to Play
 
